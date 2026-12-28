@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <title>Basket Bounce</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="hud" aria-label="Game status">
+      <div class="hud-group">
+        <div class="stat">
+          <span class="stat-label">Score</span>
+          <span id="score" class="stat-value">0</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Best</span>
+          <span id="best" class="stat-value">0</span>
+        </div>
+        <div class="stat streak-stat">
+          <span class="stat-label">Streak</span>
+          <span id="streak" class="stat-value">0</span>
+        </div>
+      </div>
+
+      <div class="timer-pill" id="timer-pill">
+        <span class="timer-label">Time</span>
+        <span id="timer" class="timer-value">60</span>
+      </div>
+
+      <div class="hud-actions">
+        <button id="sound-btn" class="icon-btn" type="button" aria-label="Toggle sound" title="Toggle sound">
+          🔊
+        </button>
+        <button id="pause-btn" class="icon-btn" type="button" aria-label="Pause game" title="Pause (P)">
+          ⏸
+        </button>
+        <button id="restart-btn" class="icon-btn" type="button" aria-label="Restart game" title="Restart (R)">
+          ↻
+        </button>
+      </div>
+    </header>
+
+    <main class="stage">
+      <canvas id="game-canvas" width="960" height="540"></canvas>
+
+      <!-- Start Overlay -->
+      <section id="start-overlay" class="overlay">
+        <div class="card">
+          <div class="badge">Arcade Hoop Game</div>
+          <h1>Basket Bounce</h1>
+          <p class="subtitle">
+            Drag anywhere to pull back, aim the arc, and release to shoot.
+            Score <strong>Swishes</strong>, <strong>Bank Shots</strong>, and
+            <strong>Bounce Shots</strong> before time runs out!
+          </p>
+          <div class="tips">
+            <span>🎯 Swish +1</span>
+            <span>🧱 Bank +1</span>
+            <span>🏀 Bounce +2</span>
+            <span>🔥 Streaks</span>
+          </div>
+          <button id="play-btn" class="primary-btn" type="button">Play Game</button>
+        </div>
+      </section>
+
+      <!-- Pause Overlay -->
+      <section id="pause-overlay" class="overlay hidden">
+        <div class="card compact">
+          <h2>Paused</h2>
+          <p class="subtitle">Take a breather — the clock is stopped.</p>
+          <div class="btn-row">
+            <button id="resume-btn" class="primary-btn" type="button">Resume</button>
+            <button id="pause-restart-btn" class="secondary-btn" type="button">Restart</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Game Over Overlay -->
+      <section id="gameover-overlay" class="overlay hidden">
+        <div class="card">
+          <div class="badge" id="result-badge">Time's Up!</div>
+          <h2>Final Score: <span id="final-score">0</span></h2>
+          <div class="summary-grid">
+            <div class="summary-item">
+              <span class="summary-label">Best</span>
+              <span id="final-best" class="summary-value">0</span>
+            </div>
+            <div class="summary-item">
+              <span class="summary-label">Made</span>
+              <span id="final-made" class="summary-value">0</span>
+            </div>
+            <div class="summary-item">
+              <span class="summary-label">Accuracy</span>
+              <span id="final-accuracy" class="summary-value">0%</span>
+            </div>
+            <div class="summary-item">
+              <span class="summary-label">Max Streak</span>
+              <span id="final-streak" class="summary-value">0</span>
+            </div>
+          </div>
+          <button id="play-again-btn" class="primary-btn" type="button">Play Again</button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer-hint">
+      Drag &amp; release to shoot &nbsp;•&nbsp; <kbd>P</kbd> Pause &nbsp;•&nbsp; <kbd>R</kbd> Restart &nbsp;•&nbsp; <kbd>M</kbd> Mute
+    </footer>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/sound.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
